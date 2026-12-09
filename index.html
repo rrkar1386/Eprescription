@@ -65,7 +65,7 @@ td small{display:block;color:#444;font-size:9.5px}
   <div class="bar">
    <button class="p" id="print">Print / Save PDF</button>
    <button id="save">Save</button><button id="new">New</button>
-   <button id="sigb">E-signature</button><button id="histb">Saved</button>
+   <button id="sigb">E-signature</button><button id="histb">Saved</button><button id="bkp">Backup</button><button id="rst">Restore</button><input type="file" id="rf" accept=".json,application/json" hidden>
   </div>
   <div id="hist" hidden style="margin-top:10px"></div>
  </div>
@@ -141,7 +141,7 @@ function meds(){
 function all(){bind();meds();pad()}
 $("#addm").onclick=()=>{P.meds.push({n:"",m:"1",a:"0",e:"1",d:"5",w:"After food"});meds();pad()};
 $("#new").onclick=()=>{if(confirm("Start a new prescription?")){P=blank();all()}};
-$("#print").onclick=()=>print();
+$("#print").onclick=()=>{if(window.AndroidApp&&AndroidApp.print)AndroidApp.print();else print()};
 $("#save").onclick=()=>{const h=ls.get("rx_hist",[]);h.unshift({id:Date.now(),P:JSON.parse(JSON.stringify(P))});ls.set("rx_hist",h.slice(0,200));hist();$("#hist").hidden=false;meds()};
 $("#histb").onclick=()=>{hist();$("#hist").hidden=!$("#hist").hidden};
 function hist(){const h=ls.get("rx_hist",[]);
@@ -159,6 +159,11 @@ $("#sigb").onclick=()=>{clr();if(SIG){const i=new Image();i.onload=()=>cx.drawIm
 $("#sgc").onclick=clr;$("#sgx").onclick=()=>$("#dg").close();
 $("#up").onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{clr();const s=Math.min(cv.width/i.width,cv.height/i.height);cx.drawImage(i,(cv.width-i.width*s)/2,(cv.height-i.height*s)/2,i.width*s,i.height*s)};i.src=URL.createObjectURL(f)};
 $("#sgs").onclick=()=>{SIG=cv.toDataURL("image/png");ls.set("rx_sig",SIG);$("#dg").close();pad()};
+$("#bkp").onclick=()=>{const j=JSON.stringify({v:1,hist:ls.get("rx_hist",[]),sig:SIG}),n="kriti-rx-backup-"+today()+".json";
+ if(window.AndroidApp&&AndroidApp.saveFile){AndroidApp.saveFile(n,j)}else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([j],{type:"application/json"}));a.download=n;a.click()}};
+$("#rst").onclick=()=>$("#rf").click();
+$("#rf").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result),h=ls.get("rx_hist",[]),ids=new Set(h.map(x=>x.id));(d.hist||[]).forEach(x=>{if(!ids.has(x.id))h.push(x)});h.sort((a,b)=>b.id-a.id);ls.set("rx_hist",h);if(d.sig){SIG=d.sig;ls.set("rx_sig",SIG)}hist();$("#hist").hidden=false;meds();pad();alert("Restored "+(d.hist||[]).length+" prescriptions.")}catch(err){alert("That file is not a valid backup.")}};r.readAsText(f);e.target.value=""};
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 all();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
