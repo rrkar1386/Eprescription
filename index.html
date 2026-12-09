@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2B3A9A">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Kriti Hospital – e-Prescription</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#EEF1F6;--card:#fff;--ink:#16213A;--mute:#5E6B85;--line:#D5DBE8;--pri:#2B3A9A;--priT:#fff;--acc:#C8441C}
+@media (prefers-color-scheme:dark){:root{--bg:#10141F;--card:#1A2133;--ink:#E7EBF5;--mute:#98A3BD;--line:#2D3855;--pri:#7C8CF0;--priT:#0E1330}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI","Noto Sans Telugu","Nirmala UI",sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.ui{max-width:720px;margin:0 auto;padding:12px}
+h2{font-size:17px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mute);font-weight:600}
+input,select,textarea{width:100%;margin-top:4px;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.g{display:grid;gap:10px;grid-template-columns:repeat(6,1fr)}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;font-weight:600}
+button.p{background:var(--pri);color:var(--priT);border-color:var(--pri)}
+:focus-visible{outline:3px solid #F2A541;outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.mr{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;display:grid;gap:8px;grid-template-columns:repeat(6,1fr)}
+.mr .rm{grid-column:span 6;justify-self:end;color:#C0392B}
+.hi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.hi span{font-size:14px}
+.stage{display:flex;justify-content:center;overflow:hidden}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(440px,94vw)}
+canvas{width:100%;height:150px;border:1px dashed var(--mute);border-radius:10px;background:#fff;touch-action:none}
+/* ===== the pad ===== */
+.pad{width:148mm;min-height:210mm;background:#fff;color:#2B3A9A;font-family:"Noto Sans Telugu","Nirmala UI",Gautami,Arial,sans-serif;padding:6mm 6mm 0;display:flex;flex-direction:column;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.hd{border:1.5px solid #2B3A9A;border-radius:10px;display:flex;align-items:center;gap:8px;padding:6px 10px}
+.hd svg{flex:none;width:58px;height:58px}.hd .t{flex:1;text-align:center}
+.t1{font-size:25px;font-weight:800;color:#C8441C;line-height:1.25}.t2{font-size:15px;font-weight:700}.t3{font-size:9.5px;font-weight:600}
+.docs{display:flex;justify-content:space-between;margin:8px 4px 0;font-size:10px;font-weight:600;line-height:1.35}
+.dn{color:#C8441C;font-weight:800;font-size:15px}.docs .r{text-align:right}
+.pt{display:flex;gap:4px;font-size:11px;margin:10px 4px 4px;align-items:flex-end;font-weight:600}
+.pt .f{border-bottom:1px dotted #2B3A9A;min-height:16px;padding:0 3px;color:#000;white-space:nowrap;overflow:hidden}
+.sym{border-top:1.5px solid #2B3A9A;padding:6px 8px;font-size:11px;color:#000;min-height:14mm}
+.sym b{color:#2B3A9A}.sym ul{margin:2px 0 0;padding-left:16px}
+.body{flex:1;display:grid;grid-template-columns:24mm 1fr;border-top:1.5px solid #2B3A9A}
+.left{border-right:1.5px solid #2B3A9A;padding:12px 5px;font-size:11px;font-weight:600}
+.left p{margin:0 0 34px}.left span{color:#000;display:block;margin-top:2px}
+.right{padding:4px 8px 6px;display:flex;flex-direction:column;min-height:120mm}
+.rxs{font:italic 28px Georgia,serif;line-height:1.1}
+table{width:100%;border-collapse:collapse;font-size:11px;color:#000;margin-top:4px}
+th{font-size:9.5px;text-align:left;color:#2B3A9A;border-bottom:1px solid #2B3A9A;padding:2px}
+td{padding:5px 2px;border-bottom:1px dotted #99a;vertical-align:top}
+td small{display:block;color:#444;font-size:9.5px}
+.adv{font-size:10.5px;color:#000;margin-top:8px}
+.sig{margin-top:auto;align-self:flex-end;text-align:center;padding-top:8px;font-size:9.5px;color:#000;min-width:44mm}
+.sig img{height:15mm;max-width:50mm;display:block;margin:0 auto}
+.sig .none{height:15mm}
+.ft{border-top:1.5px solid #2B3A9A;text-align:center;font:800 30px Georgia,serif;letter-spacing:1px;color:#C8441C;padding:6px 0 8px}
+@media print{@page{size:A5;margin:0}html,body{background:#fff;padding:0;margin:0}.ui{max-width:none;padding:0;margin:0}.ui>.card{display:none}.ui>.card.pv{display:block;border:0;border-radius:0;padding:0;margin:0;background:#fff}.pv h2{display:none}.stage{display:block;zoom:1!important;overflow:visible}.pad{box-shadow:none;width:148mm;min-height:207mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="ui" id="ui">
+ <div class="card">
+  <h2>Kriti Hospital e-prescription</h2>
+  <div class="bar">
+   <button class="p" id="print">Print / Save PDF</button>
+   <button id="save">Save</button><button id="new">New</button>
+   <button id="sigb">E-signature</button><button id="histb">Saved</button>
+  </div>
+  <div id="hist" hidden style="margin-top:10px"></div>
+ </div>
+ <div class="card"><h2>Patient</h2><div class="g">
+  <label class="c6">Name<input id="name" autocomplete="off"></label>
+  <label class="c2">Age<input id="age" inputmode="numeric"></label>
+  <label class="c2">Sex<select id="sex"><option></option><option>M</option><option>F</option><option>Other</option></select></label>
+  <label class="c2">Village<input id="vill"></label>
+  <label class="c3">Date<input id="date" type="date"></label>
+  <label class="c3">PR (pulse)<input id="pr" placeholder="e.g. 78/min"></label>
+  <label class="c3">B.P.<input id="bp" placeholder="e.g. 120/80 mmHg"></label>
+ </div></div>
+ <div class="card"><h2>Symptoms</h2>
+  <label>One symptom per line<textarea id="sym" rows="4"></textarea></label></div>
+ <div class="card"><h2>Medicines</h2><div id="meds"></div>
+  <button id="addm">+ Add medicine</button>
+  <label style="margin-top:12px">Advice (optional)<textarea id="adv" rows="2"></textarea></label></div>
+ <datalist id="ml"></datalist>
+ <div class="card pv"><h2>Preview</h2><div class="stage" id="stage"><div class="pad" id="pad"></div></div></div>
+</div>
+<dialog id="dg"><h2>E-signature</h2>
+ <canvas id="cv" width="800" height="300" aria-label="Draw your signature here"></canvas>
+ <p style="font-size:13px;color:var(--mute)">Draw with finger or mouse, or upload a photo of your signature on white paper.</p>
+ <input type="file" id="up" accept="image/*">
+ <div class="bar" style="margin-top:10px"><button class="p" id="sgs">Save signature</button><button id="sgc">Clear</button><button id="sgx">Close</button></div>
+</dialog>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const blank=()=>({name:"",age:"",sex:"",vill:"",date:today(),pr:"",bp:"",sym:"",adv:"",meds:[{n:"",m:"1",a:"0",e:"1",d:"5",w:"After food"}]});
+let P=blank();
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let SIG=ls.get("rx_sig","");
+const SL=["0","½","1","1½","2"],WH=["","After food","Before food","Empty stomach","At bedtime"];
+const brain='<svg viewBox="0 0 60 60" fill="none" stroke="#2B3A9A" stroke-width="1.4"><path d="M8 52c2-6 1-10-1-14-2-3-1-6 1-8-1-3 0-5 2-6 0-9 8-18 20-18 12 0 21 7 21 17 0 8-4 13-9 15v14"/><path d="M20 20c4-4 12-4 16 1 3 4 1 9-3 10-4 1-6-2-4-4M24 28c-3 3-1 8 4 8 4 0 7-2 8-6M30 36c0 4 2 8 6 10" /><circle cx="34" cy="42" r="3"/></svg>';
+function dmy(v){return v?v.split("-").reverse().join("/"):""}
+function tpd(m){return [m.m,m.a,m.e].filter(x=>x!=="0").length}
+function pad(){
+ const meds=P.meds.filter(m=>m.n.trim()).map((m,i)=>{const t=tpd(m);
+  return`<tr><td><b>${i+1}. ${esc(m.n)}</b>${m.w?`<small>${esc(m.w)}</small>`:""}</td><td><b>${m.m}–${m.a}–${m.e}</b></td><td>${t} time${t==1?"":"s"} a day</td><td><b>${esc(m.d)}</b> day${m.d==1?"":"s"}</td></tr>`}).join("");
+ const sy=P.sym.split("\n").map(s=>s.trim()).filter(Boolean);
+ $("#pad").innerHTML=`<div class="hd">${brain}<div class="t"><div class="t1">క్రితి హాస్పిటల్</div><div class="t2">న్యూరోసైకియాట్రిక్ &amp; డి-అడిక్షన్ క్లినిక్</div><div class="t3">బస్టాండ్ ఎదురుగా, బాలాజి మెస్, డా॥ రమాదేవి హాస్పిటల్ ప్రక్కన, ఖలీలవాడి, నిజామాబాద్.</div><div class="t3">ఫోన్ : 08462 222604, సెల్ : 85230 28958</div></div></div>
+ <div class="docs"><div><div class="dn">డా॥ ఆర్. రాజశేఖర్</div>M.B.B.S., M.D. (Psychiatry) (Osm)<br>నరాలు, మానసిక సమస్యలు<br>ఆల్కహాల్ &amp; సెక్స్ సమస్యల నిపుణులు</div>
+ <div class="r"><div class="dn">Dr. R. RAJASHEKAR</div>M.B.B.S., M.D. (Psychiatry) (Osm)<br>Consultant Neuropsychiatrist<br>Regd. No. 68417</div></div>
+ <div class="pt">Name<span class="f" style="flex:1">${esc(P.name)}</span>Age<span class="f" style="width:34px">${esc(P.age)}</span>Sex<span class="f" style="width:34px">${esc(P.sex)}</span>Vill<span class="f" style="width:80px">${esc(P.vill)}</span>Date<span class="f" style="width:66px">${dmy(P.date)}</span></div>
+ <div class="sym"><b>Symptoms:</b>${sy.length?`<ul>${sy.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}</div>
+ <div class="body"><div class="left"><p>PR :<span>${esc(P.pr)}</span></p><p>B.P.:<span>${esc(P.bp)}</span></p></div>
+ <div class="right"><div class="rxs">℞</div>
+ ${meds?`<table><tr><th>Medicine</th><th>Dose (Morning–Afternoon–Night)</th><th>Times</th><th>For</th></tr>${meds}</table>`:""}
+ ${P.adv.trim()?`<div class="adv"><b>Advice:</b> ${esc(P.adv).replace(/\n/g,"<br>")}</div>`:""}
+ <div class="sig">${SIG?`<img src="${SIG}" alt="Doctor’s e-signature">`:'<div class="none"></div>'}Dr. R. Rajashekar<br>Regd. No. 68417</div></div></div>
+ <div class="ft">KRITI HOSPITAL</div>`;
+ fit();
+}
+function fit(){const z=Math.min(1,(Math.min(innerWidth,720)-56)/559);$("#stage").style.zoom=z;$("#stage").style.height="";}
+addEventListener("resize",fit);
+function bind(){["name","age","sex","vill","date","pr","bp","sym","adv"].forEach(k=>{const e=$("#"+k);e.value=P[k];e.oninput=()=>{P[k]=e.value;pad()}})}
+const sel=(o,v,cls)=>`<select class="${cls}">${o.map(x=>`<option${x===v?" selected":""}>${x}</option>`).join("")}</select>`;
+function meds(){
+ $("#meds").innerHTML=P.meds.map((m,i)=>`<div class="mr" data-i="${i}">
+ <label style="grid-column:span 6">Medicine<input class="n" list="ml" value="${esc(m.n)}" placeholder="e.g. Tab. Escitalopram 10 mg"></label>
+ <label style="grid-column:span 2">Morning${sel(SL,m.m,"m")}</label><label style="grid-column:span 2">Afternoon${sel(SL,m.a,"a")}</label><label style="grid-column:span 2">Night${sel(SL,m.e,"e")}</label>
+ <label style="grid-column:span 2">Days<input class="d" type="number" min="1" inputmode="numeric" value="${esc(m.d)}"></label>
+ <label style="grid-column:span 4">When${sel(WH,m.w,"w")}</label>
+ <button class="rm">Remove</button></div>`).join("");
+ document.querySelectorAll(".mr").forEach(r=>{const m=P.meds[r.dataset.i];
+  r.querySelectorAll("input,select").forEach(e=>e.oninput=()=>{const c=e.className;m[c]=e.value;pad()});
+  r.querySelector(".rm").onclick=()=>{P.meds.splice(r.dataset.i,1);meds();pad()}});
+ const names=[...new Set(ls.get("rx_hist",[]).flatMap(h=>h.P.meds.map(x=>x.n.trim())).filter(Boolean))];
+ $("#ml").innerHTML=names.map(n=>`<option value="${esc(n)}">`).join("");
+}
+function all(){bind();meds();pad()}
+$("#addm").onclick=()=>{P.meds.push({n:"",m:"1",a:"0",e:"1",d:"5",w:"After food"});meds();pad()};
+$("#new").onclick=()=>{if(confirm("Start a new prescription?")){P=blank();all()}};
+$("#print").onclick=()=>print();
+$("#save").onclick=()=>{const h=ls.get("rx_hist",[]);h.unshift({id:Date.now(),P:JSON.parse(JSON.stringify(P))});ls.set("rx_hist",h.slice(0,200));hist();$("#hist").hidden=false;meds()};
+$("#histb").onclick=()=>{hist();$("#hist").hidden=!$("#hist").hidden};
+function hist(){const h=ls.get("rx_hist",[]);
+ $("#hist").innerHTML=h.length?h.map(x=>`<div class="hi"><span><b>${esc(x.P.name||"No name")}</b> · ${dmy(x.P.date)}</span><span><button data-o="${x.id}">Open</button> <button data-x="${x.id}">Delete</button></span></div>`).join(""):'<p style="color:var(--mute)">No saved prescriptions yet. Tap Save after writing one.</p>';
+ $("#hist").querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{P=JSON.parse(JSON.stringify(h.find(x=>x.id==b.dataset.o).P));all();scrollTo(0,0)});
+ $("#hist").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{ls.set("rx_hist",h.filter(x=>x.id!=b.dataset.x));hist()})}
+/* signature */
+const cv=$("#cv"),cx=cv.getContext("2d");let dr=false;
+function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+function clr(){cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);cx.strokeStyle="#0A1A6B";cx.lineWidth=5;cx.lineCap=cx.lineJoin="round"}
+cv.onpointerdown=e=>{dr=true;cv.setPointerCapture(e.pointerId);const[x,y]=pos(e);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+.1,y+.1);cx.stroke()};
+cv.onpointermove=e=>{if(!dr)return;const[x,y]=pos(e);cx.lineTo(x,y);cx.stroke()};
+cv.onpointerup=()=>dr=false;
+$("#sigb").onclick=()=>{clr();if(SIG){const i=new Image();i.onload=()=>cx.drawImage(i,0,0,cv.width,cv.height);i.src=SIG}$("#dg").showModal()};
+$("#sgc").onclick=clr;$("#sgx").onclick=()=>$("#dg").close();
+$("#up").onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{clr();const s=Math.min(cv.width/i.width,cv.height/i.height);cx.drawImage(i,(cv.width-i.width*s)/2,(cv.height-i.height*s)/2,i.width*s,i.height*s)};i.src=URL.createObjectURL(f)};
+$("#sgs").onclick=()=>{SIG=cv.toDataURL("image/png");ls.set("rx_sig",SIG);$("#dg").close();pad()};
+all();
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
